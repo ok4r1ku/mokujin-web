@@ -1,0 +1,412 @@
+/* =========================
+  1. Reset / Base
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont,
+    'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--color-text-main);
+  background-color: var(--color-bg);
+}
+
+/* =========================
+  2. Design Tokens
+========================= */
+:root {
+  --color-bg: #ffffff;
+  --color-bg-sub: #fafafa;
+  --color-text-main: #1f2933;
+  --color-text-sub: #4b5563;
+  --color-primary: #1f2933;
+}
+
+/* =========================
+  3. Typography
+========================= */
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  letter-spacing: 0.02em;
+}
+
+h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+p {
+  color: var(--color-text-sub);
+}
+
+/* =========================
+  4. Layout
+========================= */
+.section {
+  padding: 120px 0px;
+}
+
+.section--tight {
+  padding-top: 80px;
+}
+
+.section--small {
+  padding: 80px 24px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* =========================
+  5. Components
+========================= */
+.btn {
+  display: inline-block;
+  padding: 14px 32px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  transition: opacity 0.2s ease;
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+.btn--primary {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+/* =========================
+  6. Hero
+========================= */
+.hero {
+  min-height: 80vh;
+  background-color: var(--color-bg-sub);
+  display: flex;
+  align-items: center;
+}
+
+.hero-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.hero-sub {
+  margin-top: 48px;
+  max-width: 640px;
+}
+
+.strengths {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+  margin-top: 64px;
+}
+
+.strength h3 {
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+}
+
+.strength p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+/* SP */
+@media (max-width: 768px) {
+  .strengths {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+/* =========================
+  Services
+========================= */
+.section--bg {
+  background-color: #fafafa;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+  margin-top: 64px;
+}
+
+.service {
+  background: #fff;
+  padding: 32px;
+}
+
+.service h3 {
+  font-size: 1.1rem;
+  margin-bottom: 16px;
+}
+
+.service-lead {
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+/* SP */
+@media (max-width: 768px) {
+  .services {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+/* =========================
+  Flow
+========================= */
+.flow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  margin-top: 64px;
+}
+
+.flow-item {
+  background: #fafafa;
+  padding: 32px;
+}
+
+.flow-step {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #555;
+}
+
+.flow-item h3 {
+  font-size: 1.05rem;
+  margin-bottom: 12px;
+}
+
+.flow-item p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+/* SP */
+@media (max-width: 768px) {
+  .flow {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================
+  CTA
+========================= */
+.cta {
+  background-color: #1f2a33;
+  color: #fff;
+  padding: 120px 0;
+  text-align: center;
+}
+
+.cta-inner h2 {
+  font-size: 1.6rem;
+  margin-bottom: 16px;
+}
+
+.cta-inner p {
+  font-size: 1rem;
+  margin-bottom: 32px;
+  color: #e0e0e0;
+}
+
+/* SP */
+@media (max-width: 768px) {
+  .cta {
+    padding: 80px 0;
+  }
+
+  .cta-inner h2 {
+    font-size: 1.4rem;
+  }
+}
+
+/* =========================
+  Contact Form
+========================= */
+.contact-form {
+  max-width: 640px;
+  margin: 64px auto 0;
+}
+
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #1f2a33;
+}
+
+/* =========================
+  Price
+========================= */
+.prices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+  margin-top: 64px;
+}
+
+.price {
+  border: 1px solid #eee;
+  padding: 32px;
+}
+
+.price-amount {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin: 16px 0;
+}
+
+.price ul {
+  padding-left: 16px;
+  margin-bottom: 16px;
+}
+
+.price li {
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.price-term {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.price-note {
+  margin-top: 48px;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* SP */
+@media (max-width: 768px) {
+  .prices {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.spot-card {
+  border: 1px solid #eaeaea;
+  background: #fafafa;
+  border-radius: 8px;
+}
+
+
+/* 軽く見せる */
+.spot-service {
+  margin-top: 80px;
+  text-align: center;
+}
+
+.spot-card {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 24px;
+  background: #fafafa;
+  border: 1px solid #ddd;
+}
+
+.spot-card .price {
+  margin: 16px 0 24px;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.spot-list {
+  list-style: none;
+  margin: 24px 0;
+}
+
+.spot-list li {
+  font-size: 0.95rem;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.spot-card .spot-price{
+  margin: 16px 0 24px;
+  font-size: 1.4rem;
+  font-weight: 600;
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: block;
+}
+
+.spot-card {
+  box-sizing: border-box;
+}
+.spot-list li:last-child {
+  margin-bottom: 0;
+}
+
+.spot-card .note {
+  margin-top: 16px;
+  font-size: 0.85rem;
+  color: #666;
+  line-height: 1.7;
+}
+
+.section-subtitle {
+  margin-bottom: 24px;
+}
+
+/* モバイルでの余白と可読性の底上げ */
+@media (max-width: 768px) {
+  .section { padding: 80px 24px; }
+  .hero { min-height: 70vh; } /* 長すぎると感じたら */
+}
+
+/* 画像が入る場合の事故防止 */
+img { max-width: 100%; height: auto; }
+
